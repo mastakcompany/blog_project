@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from PIL import Image
 
 
 class Category(models.Model):
@@ -25,6 +26,12 @@ class Post(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='Дата изменения')
     views_count = models.PositiveIntegerField(default=0, verbose_name='Количество просмотров')
+    image = models.ImageField(
+        upload_to='posts/',
+        blank=True,
+        null=True,
+        verbose_name='Обложка'
+    )
     objects = models.Manager()
     category = models.ForeignKey(
         Category,
@@ -44,3 +51,12 @@ class Post(models.Model):
 
     def __str__(self):
         return f'Статья: {self.title}'
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.image:
+            image = Image.open(self.image.path)
+            if image.height > 1200 or image.width > 1200:
+                output_size = (1200, 1200)
+                image.thumbnail(output_size)
+                image.save(self.image.path)

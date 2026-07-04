@@ -10,11 +10,13 @@ class PostForm(forms.ModelForm):
             'title',
             'content',
             # 'autor',
-            'category'
+            'category',
+            'image'
         ]
         widgets = {
             'title'   : forms.TextInput(attrs={'class': 'form-control'}),
             'content' : forms.Textarea(attrs={'class': 'form-control'}),
+            'image' : forms.FileInput(attrs={'class': 'form-control'}),
             # 'autor'   : forms.Select(attrs={'class': 'form-select'}),
             'category': forms.Select(attrs={'class': 'form-select'}),
         }
