@@ -1,7 +1,8 @@
+from django.contrib.auth.views import LoginView
 from django.views.generic import DetailView, UpdateView, CreateView
 from users_app.models import Profile
 from django.urls import reverse_lazy
-from django.contrib.auth.forms import UserCreationForm
+from users_app.forms import CustomLoginForm, CustomUserCreationForm
 
 
 class ProfileDetailView(DetailView):
@@ -29,6 +30,10 @@ class ProfileUpdateView(UpdateView):
 
 
 class RegisterView(CreateView):
-    form_class = UserCreationForm
+    form_class = CustomUserCreationForm
     template_name = 'users/register.html'
     success_url = reverse_lazy('blog:index_page')
+
+
+class CustomLoginView(LoginView):
+    form_class = CustomLoginForm
