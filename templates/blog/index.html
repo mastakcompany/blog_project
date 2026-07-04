@@ -21,6 +21,13 @@
 
       {% for post in latest_posts %}
         <article class="card mb-4 border-0 shadow-sm">
+          <!-- Обложка статьи (если загружена) -->
+          {% if post.image %}
+            <a href="{% url 'blog:post_detail' post.slug %}">
+              <img src="{{ post.image.url }}" alt="{{ post.title }}"
+                   class="card-img-top rounded-top" style="height: 220px; object-fit: cover;">
+            </a>
+          {% endif %}
           <div class="card-body p-4">
             <!-- Заголовок категории (если она есть) -->
             {% if post.category %}
