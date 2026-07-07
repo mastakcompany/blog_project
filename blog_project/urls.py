@@ -26,6 +26,7 @@ urlpatterns = [
     path('', include('blog_app.urls', namespace='blog')),
     path('feedback/', include('feedback_app.urls', namespace='feedback')),
     path('users/', include('users_app.urls', namespace='users')),
+    path('api/v1/', include('drf_app.urls', namespace='drf')),
 ]
 
 if settings.DEBUG:
