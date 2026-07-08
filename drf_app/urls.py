@@ -1,5 +1,6 @@
 from django.urls import path
-from drf_app.api import PostListCreateAPIView, PostRetrieveUpdateDestroyAPIView, CateroryListCreateAPIView, CategoryRetrieveUpdateDestroyAPIView
+from drf_app.api import PostListCreateAPIView, PostRetrieveUpdateDestroyAPIView, CateroryListCreateAPIView, \
+    CategoryRetrieveUpdateDestroyAPIView
 
 app_name = 'drf'
 
